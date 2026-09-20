@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Check out pull request code
         # Security gap #3: Checks out and executes untrusted pull request code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
