@@ -1,0 +1,23 @@
+# pr_target_demo.yml
+
+name: Release
+
+on:
+  # Security gap #1: pull_request_target runs in the trusted base-repository context
+  pull_request_target:
+
+# Security gap #2: No explicit permissions are declared
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out pull request code
+        # Security gap #3: Checks out and executes untrusted pull request code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Run release script
+        run: ./scripts/release.sh
